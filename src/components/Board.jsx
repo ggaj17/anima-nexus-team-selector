@@ -14,43 +14,45 @@ function UnitTile({ anima, index, linkActive, onOpenDetail, onRemove, onDragStar
   const mispositioned = trait.position !== 'flex' && trait.position !== row;
 
   return (
-    <div
-      className={`board-slot filled ${isDragging ? 'is-dragging' : ''}`}
-      style={{ '--unit-color': aspect.color, '--unit-color-2': aspect.color2 }}
-      draggable
-      onDragStart={(event) => onDragStart(event, index)}
-      onDragEnd={onDragEnd}
-      onDragOver={(event) => event.preventDefault()}
-      onDrop={(event) => event.preventDefault()}
-    >
-      <span className="slot-ordinal">0{index + 1}</span>
-      {linkActive && (
-        <span className="slot-link" title="Vínculo Nexus ativo">
-          <Link2 size={10} />
-        </span>
-      )}
-      {mispositioned && (
-        <span className="slot-warning" title={`Posição ideal: ${trait.position === 'front' ? 'vanguarda' : 'retaguarda'}`}>
-          <AlertTriangle size={10} />
-        </span>
-      )}
-      <button
-        type="button"
-        className="slot-content"
-        onClick={() => onOpenDetail('anima', anima.id)}
-        aria-label={`Ver detalhes de ${anima.name}`}
+    <>
+      <div
+        className={`board-slot filled ${isDragging ? 'is-dragging' : ''}`}
+        style={{ '--unit-color': aspect.color, '--unit-color-2': aspect.color2 }}
+        draggable
+        onDragStart={(event) => onDragStart(event, index)}
+        onDragEnd={onDragEnd}
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={(event) => event.preventDefault()}
       >
-        <span className="slot-avatar-wrap">
-          <CreatureAvatar anima={anima} className="slot-avatar" />
-        </span>
-        <span className="slot-name">{anima.name}</span>
-        <span className="slot-meta">
-          <AspectIcon aspect={anima.aspect} size={10} />
-          <span>{aspect.name}</span>
-        </span>
-        <RarityStars rarity={anima.rarity} size={7} className="slot-stars" />
-        <span className="slot-trait">{trait.name}</span>
-      </button>
+        <span className="slot-ordinal">0{index + 1}</span>
+        {linkActive && (
+          <span className="slot-link" title="Vínculo Nexus ativo">
+            <Link2 size={10} />
+          </span>
+        )}
+        {mispositioned && (
+          <span className="slot-warning" title={`Posição ideal: ${trait.position === 'front' ? 'vanguarda' : 'retaguarda'}`}>
+            <AlertTriangle size={10} />
+          </span>
+        )}
+        <button
+          type="button"
+          className="slot-content"
+          onClick={() => onOpenDetail('anima', anima.id)}
+          aria-label={`Ver detalhes de ${anima.name}`}
+        >
+          <span className="slot-avatar-wrap">
+            <CreatureAvatar anima={anima} className="slot-avatar" />
+          </span>
+          <span className="slot-name">{anima.name}</span>
+          <span className="slot-meta">
+            <AspectIcon aspect={anima.aspect} size={10} />
+            <span>{aspect.name}</span>
+          </span>
+          <RarityStars rarity={anima.rarity} size={7} className="slot-stars" />
+          <span className="slot-trait">{trait.name}</span>
+        </button>
+      </div>
       <button
         type="button"
         className="slot-remove"
@@ -58,9 +60,9 @@ function UnitTile({ anima, index, linkActive, onOpenDetail, onRemove, onDragStar
         aria-label={`Remover ${anima.name} do campo`}
         title="Remover Anima"
       >
-        <X size={12} />
+        <X size={14} />
       </button>
-    </div>
+    </>
   );
 }
 

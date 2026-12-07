@@ -10,6 +10,8 @@ import { CreatureAvatar } from './CreatureAvatar';
 import { HeroAvatar } from './HeroAvatar';
 import { NexusGlyph } from './Icons';
 
+const TIER_ANIMAS = ANIMAS.filter((anima) => !anima.special);
+
 function TierUnitCard({ unit, kind, onOpen }) {
   const aspect = ASPECTS[unit.aspect];
   return (
@@ -47,7 +49,7 @@ export function TierList({ onOpenDetail }) {
   const [traitFilter, setTraitFilter] = useState('all');
 
   const isHero = kind === 'hero';
-  const units = isHero ? HEROES : ANIMAS;
+  const units = isHero ? HEROES : TIER_ANIMAS;
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -97,7 +99,7 @@ export function TierList({ onOpenDetail }) {
           </h1>
           <div className="tier-hero-chips">
             <span><Users size={13} /> {HEROES.length} Eidos</span>
-            <span><Sparkles size={13} /> {ANIMAS.length} Animas</span>
+            <span><Sparkles size={13} /> {TIER_ANIMAS.length} Animas</span>
             <span><Crown size={13} /> {ASPECT_LIST.length} Aspectos</span>
           </div>
         </div>
@@ -120,7 +122,7 @@ export function TierList({ onOpenDetail }) {
               className={!isHero ? 'is-active' : ''}
               onClick={() => changeKind('anima')}
             >
-              Animas <span>{ANIMAS.length}</span>
+              Animas <span>{TIER_ANIMAS.length}</span>
             </button>
             <button
               type="button"
@@ -227,8 +229,8 @@ export function TierList({ onOpenDetail }) {
           <strong>Como ler:</strong> tiers consideram facilidade de encaixe, teto de sinergia, consistência na beta
           e suporte de companheiros. Um Anima B pode ser a peça certa para ativar um breakpoint de Aspecto ou
           completar um vínculo de Eido. Traços são funções implícitas de posicionamento, não sinergias.
-          Petronco 7 é uma entrada especial e não pode ser escalado no builder. Baseado na beta final de
-          2026; pode mudar no lançamento.
+          Unidades especiais ficam fora do builder e da Tier List por enquanto.
+          Baseado na beta final de 2026; pode mudar no lançamento.
         </p>
       </div>
     </section>
