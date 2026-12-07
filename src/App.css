@@ -899,28 +899,46 @@
   position: absolute;
   top: 6px;
   right: 6px;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 21px;
-  height: 21px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 7px;
-  color: var(--text-muted);
-  background: rgba(5, 7, 13, 0.72);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: #ff4d6d;
+  background: transparent;
+  box-shadow: none;
+  line-height: 0;
   opacity: 0;
-  transition: 0.2s ease;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.eido-remove svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.8;
 }
 
 .eido-card:hover .eido-remove,
+.eido-card:focus-within .eido-remove,
 .eido-remove:focus-visible {
   opacity: 1;
+  pointer-events: auto;
 }
 
-.eido-remove:hover {
-  color: var(--danger);
-  border-color: rgba(255, 130, 149, 0.25);
-  background: rgba(255, 130, 149, 0.08);
+.eido-remove:hover,
+.eido-remove:focus-visible {
+  color: #ff4d6d;
+}
+
+.eido-remove:focus-visible {
+  outline: 2px solid rgba(255, 77, 109, 0.55);
+  outline-offset: 2px;
 }
 
 .eido-empty {
@@ -1597,27 +1615,27 @@
   top: 2px;
   right: 2px;
   z-index: 6;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 28px;
   height: 28px;
+  padding: 0;
   border: 0;
   border-radius: 6px;
   color: #ff4d6d;
   background: transparent;
   box-shadow: none;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.78));
+  line-height: 0;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-2px) scale(0.88);
-  transition:
-    opacity 0.18s ease,
-    transform 0.18s ease,
-    color 0.18s ease,
-    filter 0.18s ease;
+  transition: opacity 0.18s ease;
 }
 
 .slot-remove svg {
+  display: block;
+  width: 14px;
+  height: 14px;
   stroke-width: 2.8;
 }
 
@@ -1626,14 +1644,11 @@
 .slot-remove:focus-visible {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0) scale(1);
 }
 
 .slot-remove:hover,
 .slot-remove:focus-visible {
-  color: #ff8096;
-  filter: drop-shadow(0 0 7px rgba(255, 77, 109, 0.5));
-  transform: scale(1.1);
+  color: #ff4d6d;
 }
 
 .slot-remove:focus-visible {
@@ -5353,10 +5368,6 @@
     -webkit-box-orient: vertical;
   }
 
-  .eido-remove {
-    opacity: 1;
-  }
-
   .center-stage {
     order: 2;
   }
@@ -7527,6 +7538,16 @@
 .aspect-guide-foot {
   font-size: 10px;
 }
+
+@media (hover: none) {
+  .slot-remove,
+  .eido-remove {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
 
 /* Sinergias corrigidas: efeito-base, tiers oficiais e cards uniformes */
 .aspect-guide-grid {
