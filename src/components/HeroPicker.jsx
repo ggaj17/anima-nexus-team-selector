@@ -26,7 +26,11 @@ export function HeroPicker({ open, slot, heroIds, onClose, onSelect }) {
 
   const activePreviewId = filtered.some((hero) => hero.id === previewId) ? previewId : filtered[0]?.id || null;
   const preview = activePreviewId ? HEROES_BY_ID[activePreviewId] : null;
-  const companion = preview ? ANIMAS_BY_ID[preview.companionId] : null;
+  const companions = preview
+    ? (preview.companionIds?.length ? preview.companionIds : [preview.companionId])
+      .map((id) => ANIMAS_BY_ID[id])
+      .filter(Boolean)
+    : [];
   const selectedElsewhere = activePreviewId ? heroIds.some((id, index) => id === activePreviewId && index !== slot) : false;
 
   return (
@@ -177,13 +181,25 @@ export function HeroPicker({ open, slot, heroIds, onClose, onSelect }) {
               <p>{preview.aspectSkill.desc}</p>
             </div>
 
-            {companion && (
+            {companions.length > 0 && (
               <div className="preview-companion">
-                <CreatureAvatar anima={companion} size={42} />
+                <span className="preview-companion-avatars">
+                  {companions.map((item) => (
+                    <CreatureAvatar
+                      key={item.id}
+                      anima={item}
+                      size={companions.length > 1 ? 34 : 42}
+                    />
+                  ))}
+                </span>
                 <span>
-                  <small>Companheiro de assinatura</small>
-                  <strong>{companion.name}</strong>
-                  <em>{companion.companionOf === preview.id ? 'Vínculo Nexus exclusivo' : 'Anima companheiro'}</em>
+                  <small>{companions.length > 1 ? 'Animas de assinatura' : 'Companheiro de assinatura'}</small>
+                  <strong>{companions.map((item) => item.name).join(' · ')}</strong>
+                  <em>
+                    {companions.length > 1
+                      ? 'Vínculos do protagonista'
+                      : companions[0].companionOf === preview.id ? 'Vínculo Nexus exclusivo' : 'Anima companheiro'}
+                  </em>
                 </span>
               </div>
             )}

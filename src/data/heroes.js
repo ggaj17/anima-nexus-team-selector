@@ -390,6 +390,48 @@ export const HEROES = [
     stats: { dano: 74, controle: 64, utilidade: 94, resistencia: 64 },
     lore: 'Chefe da Divisão de Gestão de Imagem do Sindicato Nexus em Iia. Carole vive entre holofotes e contratos, mas ninguém sabe quem ela realmente é quando as câmeras desligam.',
   },
+  {
+    id: 'mc',
+    name: 'MC',
+    title: 'O Animaster · Viajante dos Planos',
+    rarity: 5,
+    aspect: 'oblivion',
+    role: 'Execução · Dano físico',
+    companionId: 'inkifoal',
+    companionIds: ['inkifoal', 'inkicorn', 'atragasus'],
+    portrait: '/images/portraits/mc-official.jpg',
+    tier: 'A',
+    quote: 'Quem eu era antes não define quem eu escolho ser agora.',
+    skill: {
+      name: 'Fio do Esquecimento',
+      type: 'Habilidade Eidos',
+      desc: 'Aplica Desatar ao alvo e causa Dano Físico. Se o alvo for derrotado enquanto estiver com Desatar, o aliado mais próximo recupera Energia.',
+    },
+    aspectSkill: {
+      name: 'Água do Letes',
+      desc: 'Animas de Esquecimento ganham ATQ. Ao ativar a sinergia de Esquecimento, cria 2 casas adicionais de Água do Letes no campo.',
+    },
+    bond: 'Três Vínculos: Ponocromo, Cromocórnio e Cromorcel são os Animas de assinatura do MC e compartilham os bônus de companheiro do protagonista.',
+    companionSkills: [
+      {
+        animaId: 'inkifoal',
+        name: 'Fio Restaurador',
+        desc: 'Restaura vida quando um inimigo com Desatar é derrotado.',
+      },
+      {
+        animaId: 'inkicorn',
+        name: 'Escudo do Viajante',
+        desc: 'Ganha escudo após o Eidos usar a habilidade ativa.',
+      },
+      {
+        animaId: 'atragasus',
+        name: 'Ímpeto Onírico',
+        desc: 'Ganha velocidade de ataque enquanto um inimigo com Desatar estiver em campo.',
+      },
+    ],
+    stats: { dano: 90, controle: 78, utilidade: 86, resistencia: 72 },
+    lore: 'Um viajante sem memória que caiu em Iia e encontrou nos Animas uma nova razão para lutar. Seu Eidos é de Esquecimento, mas seus três pôneis — Ponocromo, Cromocórnio e Cromorcel — carregam as lembranças que ele ainda não recuperou.',
+  },
 ];
 
 export const HEROES_BY_ID = Object.fromEntries(HEROES.map((hero) => [hero.id, hero]));

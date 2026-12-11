@@ -117,8 +117,9 @@ export function computeTeam(heroIds, boardIds) {
 
   const heroLinks = heroes
     .map((hero) => {
-      const anima = units.find((unit) => unit.id === hero.companionId);
-      return anima ? { hero, anima } : null;
+      const companionIds = hero.companionIds?.length ? hero.companionIds : [hero.companionId];
+      const anima = units.find((unit) => companionIds.includes(unit.id));
+      return anima ? { hero, anima, companionIds } : null;
     })
     .filter(Boolean);
 

@@ -11,7 +11,9 @@ Team builder de fã para **Honkai: Nexus Anima**, feito em React + Vite. Monte u
 - **Cinco Traços implícitos** (Atirador, Estrategista, Explorador, Protetor e Mascote) que definem posição e comportamento, sem contar como bônus de sinergia.
 - **Leitura do time** com poder, atributos totais, composição, alertas de posicionamento e vínculos Nexus.
 - **Fichas completas** de Eidos e Animas: habilidades, bônus de Aspecto, vínculo de companheiro, atributos e lore.
+- **Card do MC** com arte oficial do splash da beta, habilidades de Esquecimento e os três pôneis de assinatura.
 - **Tier List** separada para Eidos e Animas, com busca e filtros por Aspecto/Traço.
+- **Aba Times** na Tier List com composições S+, S e A, lineups completos e guias da comunidade.
 - **Guia de Sinergias** com todos os Aspectos, seus tiers, quantidade de Animas necessária e efeito de cada breakpoint.
 - **Compartilhamento** por URL, persistência local e composição de exemplo.
 - Visual responsivo inspirado em auto battlers, com avatares originais em SVG.

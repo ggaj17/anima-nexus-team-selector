@@ -24,7 +24,9 @@ function HeroStatBar({ label, value, color }) {
 
 function DetailHero({ hero, onNavigate }) {
   const aspect = ASPECTS[hero.aspect];
-  const companion = ANIMAS_BY_ID[hero.companionId];
+  const companionIds = hero.companionIds?.length ? hero.companionIds : [hero.companionId];
+  const companions = companionIds.map((id) => ANIMAS_BY_ID[id]).filter(Boolean);
+  const companion = companions[0] || null;
 
   return (
     <div className="detail-layout">
@@ -42,15 +44,29 @@ function DetailHero({ hero, onNavigate }) {
           <Swords size={13} />
           {hero.role}
         </div>
-        {companion && (
-          <button type="button" className="detail-companion" onClick={() => onNavigate('anima', companion.id)}>
-            <CreatureAvatar anima={companion} size={48} />
-            <span>
-              <small>Companheiro de assinatura</small>
-              <strong>{companion.name}</strong>
-              <em>ver ficha do Anima <ArrowRight size={10} /></em>
+        {companions.length > 0 && (
+          <div className="detail-companions">
+            <span className="detail-companions-label">
+              {companions.length > 1 ? 'Animas de assinatura' : 'Companheiro de assinatura'}
             </span>
-          </button>
+            <div className="detail-companions-list">
+              {companions.map((item) => (
+                <button
+                  type="button"
+                  className="detail-companion"
+                  key={item.id}
+                  onClick={() => onNavigate('anima', item.id)}
+                >
+                  <CreatureAvatar anima={item} size={companions.length > 1 ? 38 : 48} />
+                  <span>
+                    <small>{companions.length > 1 ? 'Anima de assinatura' : 'Companheiro de assinatura'}</small>
+                    <strong>{item.name}</strong>
+                    <em>ver ficha do Anima <ArrowRight size={10} /></em>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
         )}
       </aside>
 
@@ -92,10 +108,33 @@ function DetailHero({ hero, onNavigate }) {
             <span className="detail-card-icon"><Link2 size={15} /></span>
             <div>
               <small>Vínculo Nexus</small>
-              <h4>{companion?.name || 'Companheiro'}</h4>
+              <h4>{hero.companionSkills?.length ? `${hero.companionSkills.length} Animas de assinatura` : companion?.name || 'Companheiro'}</h4>
             </div>
           </div>
-          <p>{hero.bond}</p>
+          {hero.companionSkills?.length ? (
+            <>
+              <div className="detail-companion-skills">
+                {hero.companionSkills.map((skill) => {
+                  const anima = ANIMAS_BY_ID[skill.animaId];
+                  return (
+                    <div className="detail-companion-skill" key={skill.animaId}>
+                      <div className="detail-companion-skill-head">
+                        {anima && <CreatureAvatar anima={anima} size={32} />}
+                        <span>
+                          <strong>{anima?.name || 'Anima'}</strong>
+                          <small>{skill.name}</small>
+                        </span>
+                      </div>
+                      <p>{skill.desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
+              <p className="detail-bond-summary">{hero.bond}</p>
+            </>
+          ) : (
+            <p>{hero.bond}</p>
+          )}
         </section>
 
         <section className="detail-lore">

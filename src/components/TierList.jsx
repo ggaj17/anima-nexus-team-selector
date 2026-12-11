@@ -5,10 +5,12 @@ import { ASPECTS, ASPECT_LIST } from '../data/aspects';
 import { HEROES } from '../data/heroes';
 import { TRAITS, TRAIT_LIST } from '../data/traits';
 import { TIER_META, TIER_ORDER } from '../lib/team';
+import { TEAM_COMPS } from '../data/teamComps';
 import { AspectBadge, TraitBadge } from './Badges';
 import { CreatureAvatar } from './CreatureAvatar';
 import { HeroAvatar } from './HeroAvatar';
 import { NexusGlyph } from './Icons';
+import { TeamCompositions } from './TeamCompositions';
 
 const TIER_ANIMAS = ANIMAS.filter((anima) => !anima.special);
 
@@ -49,11 +51,13 @@ export function TierList({ onOpenDetail }) {
   const [traitFilter, setTraitFilter] = useState('all');
 
   const isHero = kind === 'hero';
-  const units = isHero ? HEROES : TIER_ANIMAS;
+  const isTeams = kind === 'teams';
 
   const filtered = useMemo(() => {
+    if (isTeams) return [];
     const term = query.trim().toLowerCase();
-    return units
+    const source = isHero ? HEROES : TIER_ANIMAS;
+    return source
       .filter((unit) => {
         const aspectName = ASPECTS[unit.aspect].name;
         const traitName = unit.trait ? TRAITS[unit.trait].name : '';
@@ -64,7 +68,7 @@ export function TierList({ onOpenDetail }) {
         return matchesAspect && matchesTrait && (!term || haystack.includes(term));
       })
       .sort((a, b) => b.rarity - a.rarity || a.name.localeCompare(b.name));
-  }, [units, isHero, query, aspectFilter, traitFilter]);
+  }, [isHero, isTeams, query, aspectFilter, traitFilter]);
 
   const grouped = useMemo(
     () =>
@@ -95,7 +99,7 @@ export function TierList({ onOpenDetail }) {
       <div className="tier-hero">
         <div className="tier-hero-copy">
           <h1>
-            Tier List - <span className="gradient-text">Animas</span>
+            Tier <span className="gradient-text">Lists</span>
           </h1>
           <div className="tier-hero-chips">
             <span><Users size={13} /> {HEROES.length} Eidos</span>
@@ -118,8 +122,8 @@ export function TierList({ onOpenDetail }) {
             <button
               type="button"
               role="tab"
-              aria-selected={!isHero}
-              className={!isHero ? 'is-active' : ''}
+              aria-selected={kind === 'anima'}
+              className={kind === 'anima' ? 'is-active' : ''}
               onClick={() => changeKind('anima')}
             >
               Animas <span>{TIER_ANIMAS.length}</span>
@@ -133,62 +137,91 @@ export function TierList({ onOpenDetail }) {
             >
               Eidos <span>{HEROES.length}</span>
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isTeams}
+              className={isTeams ? 'is-active' : ''}
+              onClick={() => changeKind('teams')}
+            >
+              Times <span>{TEAM_COMPS.length}</span>
+            </button>
           </div>
 
-          <div className="tier-filters">
-            <label className="search-field tier-search">
-              <Search size={15} />
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={isHero ? 'Buscar Eido...' : 'Buscar Anima...'}
-                aria-label={isHero ? 'Buscar Eido' : 'Buscar Anima'}
-              />
-              {query && (
-                <button type="button" className="search-clear" onClick={() => setQuery('')} aria-label="Limpar busca">
-                  <X size={13} />
-                </button>
-              )}
-            </label>
-            <select value={aspectFilter} onChange={(event) => setAspectFilter(event.target.value)} aria-label="Filtrar por Aspecto">
-              <option value="all">Aspecto: todos</option>
-              {ASPECT_LIST.map((aspect) => (
-                <option key={aspect.id} value={aspect.id}>{aspect.name}</option>
-              ))}
-            </select>
-            {!isHero && (
-              <select value={traitFilter} onChange={(event) => setTraitFilter(event.target.value)} aria-label="Filtrar por Traço">
-                <option value="all">Traço: todos</option>
-                {TRAIT_LIST.map((trait) => (
-                  <option key={trait.id} value={trait.id}>{trait.name}</option>
+          {!isTeams && (
+            <div className="tier-filters">
+              <label className="search-field tier-search">
+                <Search size={15} />
+                <input
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder={isHero ? 'Buscar Eido...' : 'Buscar Anima...'}
+                  aria-label={isHero ? 'Buscar Eido' : 'Buscar Anima'}
+                />
+                {query && (
+                  <button type="button" className="search-clear" onClick={() => setQuery('')} aria-label="Limpar busca">
+                    <X size={13} />
+                  </button>
+                )}
+              </label>
+              <select value={aspectFilter} onChange={(event) => setAspectFilter(event.target.value)} aria-label="Filtrar por Aspecto">
+                <option value="all">Aspecto: todos</option>
+                {ASPECT_LIST.map((aspect) => (
+                  <option key={aspect.id} value={aspect.id}>{aspect.name}</option>
                 ))}
               </select>
-            )}
-            {hasFilters && (
-              <button type="button" className="button button-ghost filter-reset" onClick={clearFilters}>
-                <RotateCcw size={13} />
-                Limpar
-              </button>
-            )}
+              {!isHero && (
+                <select value={traitFilter} onChange={(event) => setTraitFilter(event.target.value)} aria-label="Filtrar por Traço">
+                  <option value="all">Traço: todos</option>
+                  {TRAIT_LIST.map((trait) => (
+                    <option key={trait.id} value={trait.id}>{trait.name}</option>
+                  ))}
+                </select>
+              )}
+              {hasFilters && (
+                <button type="button" className="button button-ghost filter-reset" onClick={clearFilters}>
+                  <RotateCcw size={13} />
+                  Limpar
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {isTeams ? (
+          <div className="tier-meta-bar">
+            <span>
+              <strong>{TEAM_COMPS.length}</strong> composições
+            </span>
+            <span className="tier-meta-legend">
+              {[...new Set(TEAM_COMPS.map((comp) => comp.tier))].map((tier) => (
+                <span key={tier} style={{ '--tier-color': TIER_META[tier].color }}>
+                  <i /> {tier}
+                </span>
+              ))}
+            </span>
+            <span className="tier-updated">BETA FINAL · 11.12.2026</span>
           </div>
-        </div>
+        ) : (
+          <div className="tier-meta-bar">
+            <span>
+              <strong>{filtered.length}</strong> {isHero ? 'Eidos' : 'Animas'} listados
+              {hasFilters && ' com filtros'}
+            </span>
+            <span className="tier-meta-legend">
+              {TIER_ORDER.map((tier) => (
+                <span key={tier} style={{ '--tier-color': TIER_META[tier].color }}>
+                  <i /> {tier}
+                </span>
+              ))}
+            </span>
+            <span className="tier-updated">BETA FINAL · 07.12.2026</span>
+          </div>
+        )}
 
-        <div className="tier-meta-bar">
-          <span>
-            <strong>{filtered.length}</strong> {isHero ? 'Eidos' : 'Animas'} listados
-            {hasFilters && ' com filtros'}
-          </span>
-          <span className="tier-meta-legend">
-            {TIER_ORDER.map((tier) => (
-              <span key={tier} style={{ '--tier-color': TIER_META[tier].color }}>
-                <i /> {tier}
-              </span>
-            ))}
-          </span>
-          <span className="tier-updated">BETA FINAL · 07.12.2026</span>
-        </div>
-
-        {filtered.length === 0 ? (
+        {isTeams ? (
+          <TeamCompositions onOpenDetail={onOpenDetail} />
+        ) : filtered.length === 0 ? (
           <div className="tier-empty">
             <Search size={24} />
             <strong>Nenhum resultado</strong>
@@ -226,11 +259,21 @@ export function TierList({ onOpenDetail }) {
       <div className="tier-note">
         <span className="tier-note-icon"><Sparkles size={15} /></span>
         <p>
-          <strong>Como ler:</strong> tiers consideram facilidade de encaixe, teto de sinergia, consistência na beta
-          e suporte de companheiros. Um Anima B pode ser a peça certa para ativar um breakpoint de Aspecto ou
-          completar um vínculo de Eido. Traços são funções implícitas de posicionamento, não sinergias.
-          Unidades especiais ficam fora do builder e da Tier List por enquanto.
-          Baseado na beta final de 2026; pode mudar no lançamento.
+          {isTeams ? (
+            <>
+              <strong>Como usar:</strong> estas composições são sugestões da comunidade para a beta
+              final. O tier considera força e facilidade de montagem, e o guia de cada time explica
+              quando ele fica viável. Dados da beta de 2026; podem mudar no lançamento.
+            </>
+          ) : (
+            <>
+              <strong>Como ler:</strong> tiers consideram facilidade de encaixe, teto de sinergia, consistência na beta
+              e suporte de companheiros. Um Anima B pode ser a peça certa para ativar um breakpoint de Aspecto ou
+              completar um vínculo de Eido. Traços são funções implícitas de posicionamento, não sinergias.
+              Unidades especiais ficam fora do builder e da Tier List por enquanto.
+              Baseado na beta final de 2026; pode mudar no lançamento.
+            </>
+          )}
         </p>
       </div>
     </section>

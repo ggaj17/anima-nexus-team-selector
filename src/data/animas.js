@@ -824,7 +824,8 @@ ANIMAS.push(
 
 const BETA_UPDATES = {
   mimoo: { trait: 'explorer' },
-  inkifoal: { aspect: 'oblivion', trait: 'protector' },
+  inkifoal: { aspect: 'oblivion', trait: 'protector', companionOf: 'mc' },
+  inkicorn: { companionOf: 'mc' },
   rosfurcate: { trait: 'explorer' },
   glampa: { trait: 'explorer' },
   lumehart: { trait: 'mastermind' },
@@ -837,7 +838,7 @@ const BETA_UPDATES = {
   catnapir: { aspect: 'memory' },
   cinechel: { trait: 'protector' },
   clocked: { trait: 'mascot' },
-  atragasus: { trait: 'explorer' },
+  atragasus: { trait: 'explorer', companionOf: 'mc' },
   corvariatio: { trait: 'blaster' },
   umpurrella: { trait: 'mastermind' },
   plumelune: { trait: 'mascot' },

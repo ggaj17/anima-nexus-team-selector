@@ -40,7 +40,7 @@ export function HeroAvatar({ hero, size = null, className = '' }) {
       {!artFailed && (
         <img
           className="hero-avatar-img"
-          src={heroPortraitUrl(hero.id)}
+          src={hero.portrait || heroPortraitUrl(hero.id)}
           alt=""
           loading="lazy"
           decoding="async"

@@ -109,7 +109,7 @@ export function EidosPanel({ heroIds, report, isPreset, onOpenPicker, onRemove, 
 
       <div className="panel-footnote">
         <Info size={13} />
-        <span>Cada Eido traz uma habilidade, um bônus de Aspecto e um companheiro Anima exclusivo.</span>
+        <span>Cada Eido traz uma habilidade, um bônus de Aspecto e seus companheiros Anima.</span>
       </div>
     </aside>
   );
