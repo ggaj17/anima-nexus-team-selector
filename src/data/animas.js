@@ -828,7 +828,7 @@ const BETA_UPDATES = {
   inkicorn: { companionOf: 'mc' },
   rosfurcate: { trait: 'explorer' },
   glampa: { trait: 'explorer' },
-  lumehart: { trait: 'mastermind' },
+  lumehart: { trait: 'mastermind', companionOf: 'hyperius' },
   noctumbra: { trait: 'explorer' },
   vixemourne: { trait: 'mastermind' },
   dragamour: { trait: 'mascot' },
